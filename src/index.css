@@ -1,111 +1,68 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/montserrat';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* Design tokens from the IEEE IES-IPS PH brand book. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat Variable', 'Inter Variable', ui-sans-serif, sans-serif;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-navy: #1a3b6e; /* primary: headers, buttons, headings */
+  --color-navy-600: #335793; /* secondary blue */
+  --color-ink: #132137; /* body text */
+  --color-steel: #34445e; /* strong secondary text */
+  --color-slate: #56657e; /* muted text (5.9:1 on white) */
+  --color-fog: #9ba8bb; /* placeholders, disabled */
+  --color-mist: #dbe2ec; /* borders */
+  --color-haze: #e8edf3; /* table headers */
+  --color-canvas: #f3f6f9; /* app background */
+  --color-sky: #78a3f4; /* light blue accent, focus */
+  --color-orange: #fe7a00; /* brand orange (decor, large marks) */
+  --color-ember: #dc6201; /* dark orange: orange text that must stay readable */
+  --color-gold: #f5ae16;
+  --color-rose: #be123c; /* destructive / for revision */
+  --color-rose-50: #fff1f2;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  --shadow-card: 0 1px 2px rgb(19 33 55 / 0.06), 0 3px 8px rgb(19 33 55 / 0.08);
+  --shadow-pop: 0 8px 28px rgb(19 33 55 / 0.18);
+  --radius-card: 0.5rem;
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-row-in: row-in 220ms var(--ease-soft);
+  --animate-toast-in: toast-in 200ms var(--ease-soft);
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(-4px); background-color: rgb(120 163 244 / 0.18); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+  html { background: var(--color-canvas); color: var(--color-ink); }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--color-navy); }
+  :focus-visible { outline: 2px solid var(--color-navy-600); outline-offset: 2px; }
+  input, select, textarea, button { font: inherit; }
+  ::placeholder { color: var(--color-fog); }
+}
+
+@layer components {
+  /* The logo's gradient. Used only for the approval track and the sign-in panel. */
+  .beam { background: linear-gradient(90deg, #1a3b6e 0%, #335793 30%, #dc6201 75%, #f5ae16 100%); }
+  .beam-diagonal { background: linear-gradient(135deg, #1a3b6e 12%, #335793 30%, #dc6201 66%, #f5ae16 100%); }
+  .num { font-variant-numeric: tabular-nums; }
+  .field {
+    @apply w-full rounded-md border border-mist bg-canvas/60 px-3 py-2 text-sm text-ink transition-colors duration-150;
+    @apply hover:border-fog focus:border-navy-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky/40;
+    @apply disabled:cursor-not-allowed disabled:bg-haze/60 disabled:text-steel;
   }
+  .label { @apply mb-1.5 block text-[13px] font-semibold text-ink; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
