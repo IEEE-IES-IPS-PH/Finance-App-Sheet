@@ -1,23 +1,28 @@
 {
-  // Cloudflare Worker that serves the built React app (./dist) and the /api routes.
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ieee-iesips-finance",
-  "main": "worker/index.ts",
-  "compatibility_date": "2026-11-01",
-  "observability": { "enabled": true },
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "iesips-finance",
-      // Replace with the id printed by `npx wrangler d1 create iesips-finance`
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "migrations"
-    }
-  ]
+	// Cloudflare Worker that serves the built React app (./dist) and the /api routes.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ieee-iesips-finance",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-11-01",
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "iesips-finance",
+			// Replace with the id printed by `npx wrangler d1 create iesips-finance`
+			"database_id": "b2446d28-b431-4758-a1e6-058a4be3b079",
+			"migrations_dir": "migrations",
+			"remote": true
+		}
+	]
 }
